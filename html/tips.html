@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>歐洲旅行小Tips</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="icon" href="../icon/compass.png" />
+    <style>
+      :root {
+        --morandi-blue-gray: #b1c7d6; /* 莫蘭迪藍灰色 */
+        --morandi-green: #9fb8ad; /* 莫蘭迪綠 */
+        --morandi-sand: #e0d8c0; /* 莫蘭迪沙色 */
+        --morandi-text: #595959; /* 莫蘭迪灰文字 */
+        --bg-light: #f8f9fa;
+        --card-bg: #fff;
+      }
+
+      body {
+        font-family: "Noto Sans TC", sans-serif;
+        padding-top: 56px;
+        color: var(--morandi-text);
+        background: linear-gradient(135deg, #c8a888 0%, #e4ecf3 100%);
+      }
+
+      .bottom-right-image {
+        position: fixed;
+        bottom: 0;
+        right: 20px;
+        width: 200px;
+        height: auto;
+        z-index: 999;
+        opacity: 0.8;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        transition: all 0.3s ease;
+      }
+
+      .container {
+        max-width: 960px;
+      }
+
+      .card {
+        margin-bottom: 2rem;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+
+      .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .card-header-custom {
+        background: var(--morandi-blue-gray);
+        color: var(--morandi-text);
+        font-weight: bold;
+        border-radius: 11px 11px 0 0;
+        padding: 1.25rem;
+        border-bottom: none;
+      }
+
+      .card-body {
+        padding: 1.5rem;
+      }
+
+      .card-body ul {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .card-body li {
+        margin-bottom: 0.75rem;
+      }
+
+      .card-body a {
+        color: var(--morandi-blue-gray);
+        text-decoration: none;
+        font-weight: 500;
+        transition: color 0.3s ease;
+      }
+
+      .card-body a:hover {
+        color: #7a93a5;
+        text-decoration: underline;
+      }
+
+      h1,
+      h2 {
+        color: var(--morandi-text);
+      }
+
+      .top-navbar {
+        background-color: #212529 !important;
+      }
+
+      .offcanvas {
+        background-color: #212529 !important;
+      }
+
+      .search-form-offcanvas {
+        display: flex;
+        padding: 0 1rem;
+        margin-bottom: 1rem;
+        gap: 0.5rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-dark fixed-top top-navbar">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasMenu"
+          aria-controls="offcanvasMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand mx-auto" href="EuropeanMuseum.html">
+          歐洲博物館攻略
+        </a>
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light" href="userfavorite.html">
+            <i class="bi bi-person-circle"></i>用戶
+          </a>
+          <a class="btn btn-outline-light" id="loginBtn" href="log.html"
+            >登入</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <img src="../img/pear2.png" alt="裝飾圖片" class="bottom-right-image" />
+
+    <div
+      class="offcanvas offcanvas-start text-bg-dark"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasMenu">探索區域</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <form class="search-form-offcanvas">
+        <input
+          class="form-control"
+          type="search"
+          placeholder="search"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-light">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="WesternEuropeDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >西歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="WesternEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="SouthernEuropeDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >南歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="SouthernEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="EasternEuropeDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >東歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="EasternEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              id="NorthernEuropeDropdown"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >北歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="NorthernEuropeMenu"
+            ></ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <main class="container py-5">
+      <h1
+        class="text-center fw-bold mb-5 display-4"
+        style="color: var(--morandi-text)"
+      >
+        <i class="bi bi-lightbulb-fill me-2"></i>
+        歐洲旅行小Tips
+      </h1>
+
+         <div class="card">
+  <div class="card-header card-header-custom">
+    <i class="bi bi-bank me-2"></i>
+    <h2 class="h5 m-0">博物館的特殊規定</h2>
+  </div>
+  <div class="card-body">
+    <p>
+      歐洲的博物館通常有嚴格規範，熟悉這些能避免不必要的麻煩，讓參觀過程更愉快。
+    </p>
+    <ul>
+      <li>
+        <strong>拍照限制：</strong>
+        多數博物館禁止使用閃光燈，有些展廳完全禁止拍照。建議事先查看
+        <a href="https://icom.museum/en/" target="_blank"
+          >國際博物館協會 (ICOM) 官方網站</a
+        >，了解國際慣例。
+      </li>
+      <li>
+        <strong>包袋寄放：</strong>
+        大型背包、雨傘或外套通常需要寄放於衣帽間或置物櫃，以保護展品安全。
+      </li>
+      <li>
+        <strong>飲食禁令：</strong>
+        館內通常禁止攜帶食物與飲料，部分博物館會設有專門的咖啡廳或休息區供參觀者使用。
+      </li>
+      <li>
+        <strong>寧靜參觀：</strong>
+        為了維護環境，請保持安靜，手機最好調整為靜音模式，尤其是在小型展廳。
+      </li>
+      <li>
+        <strong>觸摸展品：</strong>
+        除非特別標示「互動展品」，否則不可觸碰任何展品，即使是看似堅固的雕塑。
+      </li>
+      <li>
+        <strong>免費與折扣日：</strong>
+        許多博物館在每月特定日期或節日提供免費入場，例如羅浮宮、普拉多美術館等。可至
+        <a href="https://ec.europa.eu/culture" target="_blank"
+          >歐盟文化與創意官網</a
+        >查詢。
+      </li>
+      <li>
+        <strong>語音導覽與導覽團：</strong>
+        多數館舍提供租借語音導覽機或免費手機 App，有些需要提前預約，特別是熱門展覽。
+      </li>
+    </ul>
+  </div>
+</div>
+
+
+      <div class="card">
+        <div class="card-header card-header-custom">
+          <i class="bi bi-car-front-fill me-2"></i>
+          <h2 class="h5 m-0">自駕注意事項：駕照承認與否？</h2>
+        </div>
+        <div class="card-body">
+          <p>
+            在歐洲自駕能擁有極高的自由度，但出發前務必確認該國是否承認你的駕照。
+          </p>
+          <ul>
+            <li>
+              <strong>德國：</strong> 德國承認台灣駕照，只要備妥
+              <strong>台灣駕照正本</strong>及
+              <strong>德文譯本</strong
+              >，即可在德國境內合法駕駛，效期最長為六個月。
+            </li>
+            <li>
+              <strong>奧地利：</strong> 奧地利
+              <strong>不承認</strong>台灣駕照，必須申請
+              <strong>國際駕照</strong
+              >才能在當地合法駕駛。如果你從德國自駕前往義大利，途中會經過奧地利，則必須遵守奧地利的法規。
+            </li>
+            <li>
+              <strong>其他國家：</strong>
+              大部分歐洲國家需要<strong>國際駕照</strong>或<strong>國際駕照＋當地譯本</strong>。建議出發前至
+              <a
+                href="https://www.boca.gov.tw/cp-56-787-c570f-1.html"
+                target="_blank"
+                >外交部領事事務局網站</a
+              >查詢最新規定。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header card-header-custom">
+          <i class="bi bi-cup-hot-fill me-2"></i>
+          <h2 class="h5 m-0">飲食文化與小俚語</h2>
+        </div>
+        <div class="card-body">
+          <p>
+            歐洲各國的飲食習慣大不相同，了解一些「Tips」能讓你的用餐體驗更順利。
+          </p>
+          <ul>
+            <li>
+              <strong>午餐時間：</strong>
+              許多歐洲人習慣在中午12點到下午2點之間用餐，晚餐則在晚上7點後。如果你在這個時間點以外前往餐廳，可能會發現廚房已休息。
+            </li>
+            <li>
+              <strong>美食指南：</strong> 想尋找高品質的餐廳，可以參考
+              <a href="https://guide.michelin.com/tw/zh_TW/" target="_blank"
+                >米其林指南官方網站</a
+              >。這裡不僅有星級餐廳，也有許多高CP值的「必比登推介」。
+            </li>
+            <li>
+              <strong>「喝一杯！」：</strong>
+              想在酒吧或餐廳與朋友乾杯？在德國說「Prost!」，在法國說「Santé!」，在西班牙說「Salud!」。
+            </li>
+          </ul>
+        </div>
+      </div>
+
+  
+
+      <div class="card">
+        <div class="card-header card-header-custom">
+          <i class="bi bi-info-circle-fill me-2"></i>
+          <h2 class="h5 m-0">其他旅行小知識</h2>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li>
+              <strong>貨幣與支付：</strong> 歐洲普遍使用<strong
+                >歐元 (EUR)</strong
+              >，但部分非歐元區國家仍使用自己的貨幣，如英國 (英鎊)、瑞士
+              (瑞士法郎)
+              等。在歐洲，信用卡普及率極高，但仍建議隨身攜帶小額現金。
+            </li>
+            <li>
+              <strong>網路與通訊：</strong>
+              在歐盟境內，電信業者遵守<strong>「漫遊像在家」</strong>的規定，只要在一個歐盟國家購買當地SIM卡，在其他歐盟國家使用時費用通常相同。
+            </li>
+            <li>
+              <strong>火車驗票：</strong>
+              歐洲火車多數車站沒有閘門。車票可能需要<strong>上車前</strong>在月台的驗票機打卡，或在車上由查票員人工驗票。
+            </li>
+            <strong>遠近馳名的"誤點王"德國火車DB：</strong>
+              與德國人嚴謹的性格不同，德鐵是全歐洲有名的誤點列車，如果時間緊湊，千萬不要搭德鐵，一個小時的火車可能延誤五小時。
+            </li>
+          </ul>
+        </div>
+      </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      function loadCountries(region, menuId) {
+        fetch(
+          `http://euroexplorer.com/api/api.php?action=getCountries&region=${encodeURIComponent(
+            region
+          )}`
+        )
+          .then((res) => res.json())
+          .then((data) => {
+            const menu = document.getElementById(menuId);
+            if (!menu) return;
+            menu.innerHTML = "";
+            if (data.data) {
+              data.data.forEach((country) => {
+                const li = document.createElement("li");
+                let link = "#";
+                if (country.name_zh === "荷蘭") {
+                  link = "Netherlands.html";
+                } else if (country.name_zh === "法國") {
+                  link = "France.html";
+                }
+                li.innerHTML = `<a class="dropdown-item" href="${link}">${country.name_zh}</a>`;
+                menu.appendChild(li);
+              });
+            }
+          })
+          .catch((err) => {
+            console.error("載入失敗", err);
+          });
+      }
+
+      function loadCountries(region, menuId) {
+        const countries = {
+          "Western Europe": [
+            { name_zh: "法國", link: "France.html" },
+            { name_zh: "荷蘭", link: "Netherlands.html" },
+            { name_zh: "英國", link: "#" },
+            { name_zh: "德國", link: "#" },
+            { name_zh: "比利時", link: "#" },
+            { name_zh: "瑞士", link: "#" },
+          ],
+          "Southern Europe": [
+            { name_zh: "義大利", link: "#" },
+            { name_zh: "西班牙", link: "#" },
+            { name_zh: "希臘", link: "#" },
+          ],
+          "Eastern Europe": [
+            { name_zh: "捷克", link: "#" },
+            { name_zh: "匈牙利", link: "#" },
+            { name_zh: "波蘭", link: "#" },
+          ],
+          "Northern Europe": [
+            { name_zh: "瑞典", link: "#" },
+            { name_zh: "芬蘭", link: "#" },
+            { name_zh: "挪威", link: "#" },
+          ],
+        };
+        const menu = document.getElementById(menuId);
+        menu.innerHTML = "";
+        const data = countries[region] || [];
+        data.forEach((country) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<a class="dropdown-item" href="${country.link}">${country.name_zh}</a>`;
+          menu.appendChild(li);
+        });
+      }
+
+      loadCountries("Western Europe", "WesternEuropeMenu");
+      loadCountries("Southern Europe", "SouthernEuropeMenu");
+      loadCountries("Eastern Europe", "EasternEuropeMenu");
+      loadCountries("Northern Europe", "NorthernEuropeMenu");
+    </script>
+  </body>
+</html>

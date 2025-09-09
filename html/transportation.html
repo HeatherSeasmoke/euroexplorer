@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>歐洲交通攻略 & 博物館地圖</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster/dist/MarkerCluster.Default.css"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="icon" href="../icon/treasure-map.png" />
+
+    <style>
+      body {
+        font-family: "Noto Sans TC", sans-serif;
+        padding-top: 60px;
+        background: linear-gradient(135deg, #e4ecf3 0%, #c8a888 100%);
+      }
+
+      .bottom-left-image {
+        position: fixed;
+        bottom: 0px;
+        left: 0px;
+        width: 230px;
+        height: 200px;
+        z-index: 999;
+        opacity: 0.8;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        transition: all 0.3s ease;
+      }
+
+      .top-navbar {
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 10px 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        z-index: 1050;
+      }
+
+      /* 側邊欄 */
+      .offcanvas {
+        background-color: #212529 !important;
+      }
+
+      /* 交通區塊 */
+      .transport-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 1.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .transport-grid li {
+        background: linear-gradient(135deg, #457b9d 0%, #a8dadc 100%);
+        color: #fff;
+        padding: 1.5rem 1rem;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .transport-grid li:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      }
+      .transport-grid li i {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+      .transport-grid li strong {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .transport-sublist {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin-top: 0.5rem;
+        text-align: left;
+      }
+      .transport-sublist p {
+        margin: 0.3rem 0;
+        font-size: 0.85rem;
+      }
+      .transport-sublist a {
+        color: #170202;
+        text-decoration: underline;
+      }
+      .transport-sublist a:hover {
+        color: #e0f7fa;
+      }
+
+      /* Skyscanner 區塊的獨立樣式 */
+      .skyscanner-container {
+        display: flex; /* 使用 flexbox 容器 */
+        justify-content: center; /* 水平置中 */
+      }
+      #skyscanner-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-width: 300px; /* 限制最大寬度，避免過寬 */
+        width: 100%;
+      }
+      #skyscanner-list li {
+        background: linear-gradient(
+          135deg,
+          #b3b8bb 0%,
+          #00b4d8 100%
+        ); /* 不同的背景色 */
+        color: #fff;
+        padding: 1.5rem 1rem;
+        border-radius: 12px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      #skyscanner-list li:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+      }
+      #skyscanner-list li i {
+        font-size: 2rem;
+        margin-bottom: 0.5rem;
+      }
+      #skyscanner-list li strong {
+        display: block;
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+      }
+      #skyscanner-list .transport-sublist a {
+        color: #f8f9fa; /* 調整連結顏色 */
+      }
+
+      /* 地圖高度 */
+      #museumMap {
+        height: 500px;
+        border-radius: 12px;
+        margin-top: 2rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-dark fixed-top top-navbar">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasMenu"
+          aria-controls="offcanvasMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand mx-auto" href="EuropeanMuseum.html"
+          >歐洲博物館攻略</a
+        >
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light" href="userfavorite.html">
+            <i class="bi bi-person-circle"></i>用戶
+          </a>
+          <a class="btn btn-outline-light" id="loginBtn" href="log.html"
+            >登入</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="offcanvas offcanvas-start text-bg-dark"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">探索區域</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <form class="search-form-offcanvas px-3 mb-3">
+        <input
+          class="form-control"
+          type="search"
+          placeholder="搜尋"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-light mt-2 w-100">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >西歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="WesternEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >南歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="SouthernEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >東歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="EasternEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >北歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="NorthernEuropeMenu"
+            ></ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <main class="container py-5">
+      <h2 class="text-center mb-4">交通方式</h2>
+      <ul class="transport-grid">
+        <li>
+          <i class="bi bi-airplane-fill"></i>
+          <strong>廉價航空</strong>
+          <div class="transport-sublist">
+            <p><a href="#">瑞安航空</a> - 歐洲最大廉航</p>
+            <p><a href="#">易捷航空</a> - 西歐航線多</p>
+            <p><a href="#">愛爾蘭航空</a> - 歷史悠久</p>
+          </div>
+        </li>
+        <li>
+          <i class="bi bi-train-front-fill"></i>
+          <strong>火車</strong>
+          <div class="transport-sublist">
+            <p><a href="#">Omio</a> - 火車/巴士比價平台</p>
+            <p><a href="#">Trainline</a> - 歐洲多國火車票查詢</p>
+            <p><a href="#">Eurail</a> - 跨國通票</p>
+          </div>
+        </li>
+        <li>
+          <i class="bi bi-bus-front-fill"></i>
+          <strong>長途巴士</strong>
+          <div class="transport-sublist">
+            <p><a href="#">FlixBus</a> - 網絡廣，價格便宜</p>
+            <p><a href="#">BlaBlaCar Bus</a> - 服務範圍廣</p>
+            <p><a href="#">Ouibus</a> - 歐洲多國長途巴士</p>
+          </div>
+        </li>
+        <li>
+          <i class="bi bi-car-front-fill"></i>
+          <strong>租車自駕</strong>
+          <div class="transport-sublist">
+            <p><a href="#">Rentalcars.com</a> - 全球租車比價</p>
+            <p><a href="#">Europcar</a> - 歐洲知名租車公司</p>
+            <p><a href="#">Sixt</a> - 德國大型租車公司</p>
+          </div>
+        </li>
+      </ul>
+      <a href="#">
+        <img src="../img/hermas.png" alt="裝飾圖片" class="bottom-left-image" />
+      </a>
+      <div class="skyscanner-container mt-3">
+        <ul id="skyscanner-list">
+          <li>
+            <i class="bi bi-tags-fill"></i>
+            <strong>比價網站</strong>
+            <div class="transport-sublist">
+              <p>
+                機票/住宿
+                <a href="https://www.skyscanner.com.tw/" target="_blank"
+                  >Skyscanner</a
+                >
+              </p>
+              <p>
+                聯票/價格預測
+                <a href="https://www.fly-scanner.com/" target="_blank">Kayak</a>
+              </p>
+              <p>
+                綜合交通
+                <a href="https://www.omio.nl/" target="_blank">Omio</a>
+              </p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <hr />
+
+      <h2 class="text-center my-4">以地圖查看</h2>
+      <div id="museumMap"></div>
+    </main>
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster/dist/leaflet.markercluster.js"></script>
+    <script>
+      var map = L.map("museumMap").setView([50, 10], 4);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/">OpenStreetMap</a> 貢獻者',
+      }).addTo(map);
+
+      var museums = [
+        { name: "羅浮宮 (Louvre)", coords: [48.8606, 2.3376] },
+        { name: "梵蒂岡博物館", coords: [41.9065, 12.4536] },
+        { name: "普拉多博物館", coords: [40.4138, -3.6921] },
+        { name: "大英博物館", coords: [51.5194, -0.127] },
+        { name: "維也納藝術史博物館", coords: [48.2039, 16.3615] },
+        { name: "烏菲茲美術館", coords: [43.7687, 11.255] },
+        { name: "國家美術館 (倫敦)", coords: [51.5089, -0.1283] },
+        { name: "艾爾米塔什博物館", coords: [59.9398, 30.3146] },
+        { name: "奧賽博物館", coords: [48.86, 2.3266] },
+        { name: "瑞典國家美術館", coords: [59.3269, 18.0736] },
+      ];
+
+      var markers = L.markerClusterGroup();
+      museums.forEach(function (m) {
+        L.marker(m.coords).bindPopup(`<b>${m.name}</b>`).addTo(markers);
+      });
+      map.addLayer(markers);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // 模擬側邊欄國家列表
+      function loadCountries(menuId, countries) {
+        const menu = document.getElementById(menuId);
+        countries.forEach((c) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<a class="dropdown-item" href="#">${c}</a>`;
+          menu.appendChild(li);
+        });
+      }
+      loadCountries("WesternEuropeMenu", [
+        "法國",
+        "荷蘭",
+        "英國",
+        "德國",
+        "比利時",
+        "瑞士",
+      ]);
+      loadCountries("SouthernEuropeMenu", ["義大利", "西班牙", "希臘"]);
+      loadCountries("EasternEuropeMenu", ["捷克", "匈牙利", "波蘭"]);
+      loadCountries("NorthernEuropeMenu", ["瑞典", "芬蘭", "挪威"]);
+    </script>
+  </body>
+</html>

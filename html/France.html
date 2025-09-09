@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>法國</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" href="../icon/potrait.png" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <style>
+      body {
+        background-image: url("../img/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg");
+        background-position: center;
+        background-attachment: fixed;
+        background-size: cover;
+        min-height: 100vh;
+        padding-top: 60px;
+        font-family: "Noto Sans TC", "Inter", sans-serif;
+      }
+      .top-navbar {
+        background-color: rgba(0, 0, 0, 0.7);
+        color: white;
+        padding: 10px 15px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        z-index: 1050;
+      }
+      .offcanvas {
+        background-color: #212529 !important;
+      }
+      .offcanvas-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .search-form-offcanvas {
+        padding: 1rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .content-wrapper {
+        background-color: rgba(255, 255, 255, 0.45);
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        max-width: 900px;
+        margin: 50px auto;
+      }
+      .list-group-item {
+        border-radius: 0.5rem;
+        margin-bottom: 10px;
+        background-color: rgba(255, 255, 255, 0.55);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+      .list-group-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      .museum-info span {
+        font-weight: 600;
+        color: #34495e;
+      }
+      .list-group-item .btn {
+        border-radius: 50px;
+        padding: 0.35rem 0.9rem;
+        font-size: 0.85rem;
+        border: none;
+        color: #fff;
+        transition: all 0.3s ease;
+      }
+      .btn-favorite {
+        background: linear-gradient(135deg, #add8d0 0%, #9face6 100%);
+      }
+      .btn-unfavorite {
+        background: linear-gradient(135deg, #b97936, #9d3e1e 100%);
+        margin-left: 6px;
+      }
+      .list-group-item .btn:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+      }
+      .elaborate-box {
+        background-color: rgba(255, 255, 255, 0.547);
+        padding: 1rem;
+        border-radius: 10px;
+      }
+      .museum-info {
+        max-width: 75%;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-dark fixed-top top-navbar">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasMenu"
+          aria-controls="offcanvasMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand mx-auto" href="EuropeanMuseum.html"
+          >歐洲博物館攻略</a
+        >
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light" href="userfavorite.html">
+            <i class="bi bi-person-circle"></i>用戶
+          </a>
+          <a class="btn btn-outline-light" id="loginBtn" href="log.html"
+            >登入</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <div
+      class="offcanvas offcanvas-start text-bg-dark"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">探索區域</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <form class="search-form-offcanvas px-3 mb-3">
+        <input
+          class="form-control"
+          type="search"
+          placeholder="搜尋"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-light mt-2 w-100">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav">
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >西歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="WesternEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >南歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="SouthernEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >東歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="EasternEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >北歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="NorthernEuropeMenu"
+            ></ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container content-wrapper">
+      <h1 class="text-center">法國藝術-煊赫的藝術大國</h1>
+      <p class="text-center">
+        歐洲藝術文化的中心，以其豐富多變的風格著稱。
+        <br />
+        從古典主義到印象派，
+        再到現代藝術，浪漫、宏大、細緻，每個時期都產生了深遠的影響。
+      </p>
+    </div>
+
+    <div class="container content-wrapper">
+      <h3 class="mb-4">法國博物館列表</h3>
+      <ul class="list-group" id="museumList"></ul>
+    </div>
+
+    <script>
+      const museums = [
+        {
+          name: "羅浮宮 Musée du Louvre",
+          special: "《蒙娜麗莎》、《米羅的維納斯》、《薩莫色雷斯的勝利女神》",
+          address: "Rue de Rivoli, 75001 Paris",
+          website: "https://www.louvre.fr/en",
+        },
+        {
+          name: "奧賽博物館 Musée d'Orsay",
+          special: "梵谷《隆河上的星夜》、莫內《印象·日出》",
+          address: "1 Rue de la Légion d'Honneur, 75007 Paris",
+          website: "https://www.musee-orsay.fr/en",
+        },
+        {
+          name: "龐畢度中心 Centre Pompidou",
+          special: "康丁斯基、馬蒂斯、畢卡索等現代與當代藝術藏品",
+          address: "Place Georges-Pompidou, 75004 Paris",
+          website: "https://www.centrepompidou.fr/en/",
+        },
+        {
+          name: "橘園美術館 Musée de l'Orangerie",
+          special: "莫內巨型《睡蓮》壁畫",
+          address: "Jardin des Tuileries, 75001 Paris",
+          website: "https://www.musee-orangerie.fr/en",
+        },
+        {
+          name: "羅丹美術館 Musée Rodin",
+          special: "羅丹《沉思者》、《吻》等雕塑作品",
+          address: "77 Rue de Varenne, 75007 Paris",
+          website: "https://www.musee-rodin.fr/en",
+        },
+        {
+          name: "畢卡索博物館 Musée national Picasso-Paris",
+          special: "畢卡索的藝術作品、雕塑和陶瓷藏品",
+          address: "5 Rue de Thorigny, 75003 Paris",
+          website: "https://www.museepicassoparis.fr/en",
+        },
+      ];
+
+      // 取得收藏
+      function getFavorites() {
+        try {
+          let favs = JSON.parse(localStorage.getItem("favorites") || "[]");
+          if (favs.length > 0 && typeof favs[0] === "string") {
+            favs = favs.map((name) => ({ name, comment: "" }));
+            localStorage.setItem("favorites", JSON.stringify(favs));
+          }
+          return favs;
+        } catch (e) {
+          console.error(e);
+          return [];
+        }
+      }
+
+      // 切換收藏
+      function toggleFavorite(btn) {
+        const loggedIn = localStorage.getItem("loggedIn") === "true";
+        if (!loggedIn) return alert("請先登入才能收藏！");
+        const li = btn.closest(".list-group-item");
+        const name = li.dataset.name;
+        let favs = getFavorites();
+        const index = favs.findIndex((f) => f.name === name);
+        if (index >= 0) {
+          favs.splice(index, 1);
+        } else {
+          favs.push({ name, comment: "" });
+        }
+        localStorage.setItem("favorites", JSON.stringify(favs));
+        updateButtonStates();
+      }
+
+      function updateButtonStates() {
+        const favs = getFavorites();
+        document
+          .querySelectorAll("#museumList .list-group-item")
+          .forEach((li) => {
+            const btn = li.querySelector("button");
+            const name = li.dataset.name;
+            if (favs.some((f) => f.name === name)) {
+              btn.textContent = "取消收藏";
+              btn.classList.remove("btn-favorite");
+              btn.classList.add("btn-unfavorite");
+            } else {
+              btn.textContent = "收藏";
+              btn.classList.remove("btn-unfavorite");
+              btn.classList.add("btn-favorite");
+            }
+          });
+      }
+
+      // 登入/登出按鈕
+      const loginBtn = document.getElementById("loginBtn");
+      const loggedIn = localStorage.getItem("loggedIn") === "true";
+      if (loggedIn) {
+        loginBtn.textContent = "登出";
+        loginBtn.href = "#";
+        loginBtn.onclick = (e) => {
+          e.preventDefault();
+          localStorage.removeItem("loggedIn");
+          localStorage.removeItem("username");
+          window.location.reload();
+        };
+      } else {
+        loginBtn.href =
+          "log.html?redirect=" + encodeURIComponent(window.location.pathname);
+      }
+
+      // 渲染博物館列表
+      const list = document.getElementById("museumList");
+      museums.forEach((m) => {
+        const li = document.createElement("li");
+        li.className = "list-group-item";
+        li.dataset.name = m.name;
+        li.innerHTML = `
+          <div class="museum-info">
+            <h5 class="museum-name"><strong>${m.name}</strong></h5>
+            ${m.special ? `<p>${m.special}</p>` : ""}
+            <p class="address">${m.address}</p>
+            <p><a href="${m.website}" target="_blank">官網</a></p>
+          </div>
+          <button class="btn btn-primary" onclick="toggleFavorite(this)">收藏</button>
+        `;
+        list.appendChild(li);
+      });
+
+      window.addEventListener("DOMContentLoaded", updateButtonStates);
+
+      // 側邊欄國家
+      function loadCountries(region, menuId) {
+        const countries = {
+          "Western Europe": [
+            { name_zh: "法國", link: "France.html" },
+            { name_zh: "荷蘭", link: "Netherlands.html" },
+            { name_zh: "英國", link: "#" },
+            { name_zh: "德國", link: "#" },
+            { name_zh: "比利時", link: "#" },
+            { name_zh: "瑞士", link: "#" },
+          ],
+          "Southern Europe": [
+            { name_zh: "義大利", link: "#" },
+            { name_zh: "西班牙", link: "#" },
+            { name_zh: "希臘", link: "#" },
+          ],
+          "Eastern Europe": [
+            { name_zh: "捷克", link: "#" },
+            { name_zh: "匈牙利", link: "#" },
+            { name_zh: "波蘭", link: "#" },
+          ],
+          "Northern Europe": [
+            { name_zh: "瑞典", link: "#" },
+            { name_zh: "芬蘭", link: "#" },
+            { name_zh: "挪威", link: "#" },
+          ],
+        };
+        const menu = document.getElementById(menuId);
+        menu.innerHTML = "";
+        (countries[region] || []).forEach((c) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<a class="dropdown-item" href="${c.link}">${c.name_zh}</a>`;
+          menu.appendChild(li);
+        });
+      }
+
+      loadCountries("Western Europe", "WesternEuropeMenu");
+      loadCountries("Southern Europe", "SouthernEuropeMenu");
+      loadCountries("Eastern Europe", "EasternEuropeMenu");
+      loadCountries("Northern Europe", "NorthernEuropeMenu");
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

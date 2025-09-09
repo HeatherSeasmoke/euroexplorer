@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>經驗交流 - 歐洲博物館攻略</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.2/font/bootstrap-icons.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&family=Noto+Sans+TC:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="icon" href="../icon/chat.png" />
+    <style>
+      /* --- 共用樣式（與首頁保持一致）--- */
+      body,
+      html {
+        font-family: "Noto Sans TC", "Inter", sans-serif;
+
+        height: auto;
+        background: linear-gradient(135deg, #c8a888 0%, #e4ecf3 100%);
+
+        min-height: 100%;
+        margin: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+      }
+
+      main {
+        padding-top: 80px;
+      }
+
+      .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+      }
+
+      .btn-outline-light {
+        color: white;
+        border-color: white;
+      }
+
+      .btn-outline-light:hover {
+        background-color: white;
+        color: #343a40;
+      }
+
+      .offcanvas-header {
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 80px;
+      }
+
+      .search-form-offcanvas {
+        display: flex;
+        padding: 1rem;
+        gap: 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .top-navbar {
+        background-color: #343a40;
+      }
+
+      /* --- 經驗交流頁面專屬樣式 --- */
+      .post-section {
+        padding: 40px 0;
+      }
+
+      .post-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+      }
+
+      .post-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      }
+
+      .post-card-header {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 1.25rem 1.25rem 0.5rem;
+      }
+
+      .user-avatar {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        object-fit: cover;
+      }
+
+      .post-info h6 {
+        margin: 0;
+        font-weight: bold;
+      }
+
+      .post-info small {
+        color: #6c757d;
+      }
+
+      .post-content {
+        padding: 0.5rem 1.25rem 1.25rem;
+        word-break: break-word;
+      }
+
+      .post-content h5 {
+        font-weight: bold;
+      }
+
+      .post-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1.25rem;
+        border-top: 1px solid #e9ecef;
+      }
+
+      .post-meta a,
+      .post-meta button {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.3s;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      .post-meta a:hover,
+      .post-meta button:hover {
+        color: #007bff;
+      }
+
+      .bottom-right-image {
+        position: fixed;
+        bottom: 0;
+        right: 20px;
+        width: 200px;
+        height: auto;
+        z-index: 999;
+        opacity: 0.8;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+        transition: all 0.3s ease;
+      }
+
+      .write-post-btn {
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        z-index: 1000;
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        transition: transform 0.2s ease;
+      }
+
+      .write-post-btn:hover {
+        transform: scale(1.1);
+      }
+
+      .write-post-btn i {
+        font-size: 1.5rem;
+      }
+
+      .modal-footer {
+        justify-content: flex-start;
+      }
+
+      .comment-item {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        align-items: flex-start;
+        border-bottom: 1px solid #e9ecef;
+        padding-bottom: 10px;
+      }
+
+      .comment-item:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+      }
+
+      .comment-info {
+        flex-grow: 1;
+      }
+
+      .comment-info h6 {
+        margin-bottom: 2px;
+      }
+
+      .comment-info small {
+        color: #6c757d;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-dark fixed-top top-navbar">
+      <div class="container-fluid">
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="offcanvas"
+          data-bs-target="#offcanvasMenu"
+          aria-controls="offcanvasMenu"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <a class="navbar-brand mx-auto" href="EuropeanMuseum.html"
+          >歐洲博物館攻略</a
+        >
+        <div class="d-flex gap-2">
+          <a class="btn btn-outline-light" href="userfavorite.html">
+            <i class="bi bi-person-circle"></i>用戶
+          </a>
+          <a class="btn btn-outline-light" id="loginBtn" href="log.html"
+            >登入</a
+          >
+        </div>
+      </div>
+    </nav>
+
+    <img
+      src="../img/P3.png"
+      alt="裝飾"
+      class="bottom-right-image"
+      data-bs-toggle="modal"
+      data-bs-target="#postModal"
+    />
+
+    <div
+      class="offcanvas offcanvas-start text-bg-dark"
+      tabindex="-1"
+      id="offcanvasMenu"
+      aria-labelledby="offcanvasMenuLabel"
+    >
+      <div class="offcanvas-header">
+        <h5 class="offcanvas-title" id="offcanvasMenuLabel">探索區域</h5>
+        <button
+          type="button"
+          class="btn-close btn-close-white"
+          data-bs-dismiss="offcanvas"
+          aria-label="Close"
+        ></button>
+      </div>
+      <form class="search-form-offcanvas">
+        <input
+          class="form-control"
+          type="search"
+          placeholder="搜尋"
+          aria-label="Search"
+        />
+        <button class="btn btn-outline-light" type="submit">
+          <i class="bi bi-search"></i>
+        </button>
+      </form>
+      <div class="offcanvas-body">
+        <ul class="navbar-nav justify-content-center flex-grow-1 pe-3">
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >西歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="WesternEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >南歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="SouthernEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >東歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="EasternEuropeMenu"
+            ></ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a
+              class="nav-link dropdown-toggle"
+              href="#"
+              role="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              >北歐</a
+            >
+            <ul
+              class="dropdown-menu dropdown-menu-dark"
+              id="NorthernEuropeMenu"
+            ></ul>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <main>
+      <div class="container post-section">
+        <div class="row mb-4">
+          <div class="col-12 text-center">
+            <h1 class="display-5 fw-bold text-dark">旅人經驗互助版</h1>
+            <p class="text-secondary">
+              在這裡分享你的博物館探險心得，或是提出旅行中的疑問！
+            </p>
+          </div>
+        </div>
+
+        <div
+          class="modal fade"
+          id="postModal"
+          tabindex="-1"
+          aria-labelledby="postModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="postModalLabel">發表新文章</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <form id="postForm">
+                  <div class="mb-3">
+                    <label for="postTitle" class="form-label">文章標題</label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="postTitle"
+                      required
+                    />
+                  </div>
+                  <div class="mb-3">
+                    <label for="postContent" class="form-label">內容</label>
+                    <textarea
+                      class="form-control"
+                      id="postContent"
+                      rows="5"
+                      required
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-info">發布</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="modal fade"
+          id="commentModal"
+          tabindex="-1"
+          aria-labelledby="commentModalLabel"
+          aria-hidden="true"
+        >
+          <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+              <div class="modal-header">
+                <h5 class="modal-title" id="commentModalLabel">文章留言</h5>
+                <button
+                  type="button"
+                  class="btn-close"
+                  data-bs-dismiss="modal"
+                  aria-label="Close"
+                ></button>
+              </div>
+              <div class="modal-body">
+                <div id="commentsContainer"></div>
+                <form id="commentForm" class="mt-4">
+                  <div class="mb-3">
+                    <label for="commentText" class="form-label"
+                      >發表新留言</label
+                    >
+                    <textarea
+                      class="form-control"
+                      id="commentText"
+                      rows="3"
+                      required
+                    ></textarea>
+                  </div>
+                  <button type="submit" class="btn btn-info">送出留言</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row g-4" id="postList"></div>
+
+        <nav aria-label="Page navigation" class="mt-5">
+          <ul class="pagination justify-content-center">
+            <li class="page-item disabled">
+              <a class="page-link" href="#" tabindex="-1" aria-disabled="true"
+                >上一頁</a
+              >
+            </li>
+            <li
+              class="page-item active"
+              style="background-color: #ff9a9e; border-color: #ff9a9e"
+            >
+              <a class="page-link" href="#">1</a>
+            </li>
+            <li class="page-item"><a class="page-link" href="#">2</a></li>
+            <li class="page-item"><a class="page-link" href="#">3</a></li>
+            <li class="page-item">
+              <a class="page-link" href="#">下一頁</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </main>
+
+    <footer class="bg-dark text-white text-center py-4 mt-5">
+      <div class="container">
+        <p class="mb-0">&copy; 2025 歐洲博物館攻略. All Rights Reserved.</p>
+      </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+      // 載入選單國家列表（與首頁完全相同）
+      function loadCountries(region, menuId) {
+        const countries = {
+          "Western Europe": [
+            { name_zh: "法國", link: "France.html" },
+            { name_zh: "荷蘭", link: "Netherlands.html" },
+            { name_zh: "英國", link: "#" },
+            { name_zh: "德國", link: "#" },
+            { name_zh: "比利時", link: "#" },
+            { name_zh: "瑞士", link: "#" },
+          ],
+          "Southern Europe": [
+            { name_zh: "義大利", link: "#" },
+            { name_zh: "西班牙", link: "#" },
+            { name_zh: "希臘", link: "#" },
+          ],
+          "Eastern Europe": [
+            { name_zh: "捷克", link: "#" },
+            { name_zh: "匈牙利", link: "#" },
+            { name_zh: "波蘭", link: "#" },
+          ],
+          "Northern Europe": [
+            { name_zh: "瑞典", link: "#" },
+            { name_zh: "芬蘭", link: "#" },
+            { name_zh: "挪威", link: "#" },
+          ],
+        };
+        const menu = document.getElementById(menuId);
+        menu.innerHTML = "";
+        const data = countries[region] || [];
+        data.forEach((country) => {
+          const li = document.createElement("li");
+          li.innerHTML = `<a class="dropdown-item" href="${country.link}">${country.name_zh}</a>`;
+          menu.appendChild(li);
+        });
+      }
+
+      // 登入狀態邏輯（與首頁完全相同）
+      let loggedIn = localStorage.getItem("loggedIn") === "true";
+      const loginBtn = document.getElementById("loginBtn");
+      if (loggedIn) {
+        loginBtn.textContent = "登出";
+        loginBtn.href = "#";
+        loginBtn.onclick = () => {
+          localStorage.removeItem("loggedIn");
+          localStorage.removeItem("username");
+          alert("已登出！");
+          window.location.reload();
+        };
+      }
+
+      // 初始化選單
+      loadCountries("Western Europe", "WesternEuropeMenu");
+      loadCountries("Southern Europe", "SouthernEuropeMenu");
+      loadCountries("Eastern Europe", "EasternEuropeMenu");
+      loadCountries("Northern Europe", "NorthernEuropeMenu");
+
+      // --- 核心互動功能 JavaScript ---
+
+      const postForm = document.getElementById("postForm");
+      const postList = document.getElementById("postList");
+      const postModal = new bootstrap.Modal(
+        document.getElementById("postModal")
+      );
+      const commentModal = new bootstrap.Modal(
+        document.getElementById("commentModal")
+      );
+      const commentsContainer = document.getElementById("commentsContainer");
+      const commentForm = document.getElementById("commentForm");
+      const commentText = document.getElementById("commentText");
+
+      // 定義靜態文章數據
+      const staticPosts = [
+        {
+          id: "static-1",
+          title: "分享：羅浮宮一日遊心得與動線建議",
+          content:
+            "羅浮宮真的太大了！！！建議大家可以先鎖定幾個必看展品，像是蒙娜麗莎、勝利女神、漢摩拉比法典等，然後再根據自己的興趣去逛，不然真的會走到腿斷掉...",
+          author: "Pear",
+          avatar: "../img/pear.jpg",
+          date: "2024年12月05日",
+          comments: [
+            {
+              id: "c-1",
+              author: "Gina",
+              avatar: "../img/bo.png",
+              content:
+                "感謝分享！羅浮宮真的需要好好規劃動線，不然很容易迷失方向~~~",
+              date: "2024年12月06日",
+            },
+            {
+              id: "c-2",
+              author: "飢餓留子",
+              avatar:
+                "../img/Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg",
+              content:
+                "我去年也去過，最後根本是隨便亂走，只看到蒙娜麗莎就累癱了......",
+              date: "2024年12月07日",
+            },
+          ],
+        },
+        {
+          id: "static-2",
+          title: "求助QAQ如何預約梵蒂岡博物館的門票？？",
+          content:
+            "想在聖誕節期間去羅馬，請問有人知道怎麼預約梵蒂岡博物館的門票嗎？QAQ官網上一直找不到選項...",
+          author: "新手旅人",
+          avatar: "../img/picacu.png",
+          date: "2024年11月28日",
+          comments: [
+            {
+              id: "c-3",
+              author: "WeiChun",
+              avatar: "../img/wei.jpg",
+              content: "建議直接上Klook或KKday等平台預約，可以省去不少麻煩！",
+              date: "2024年11月29日",
+            },
+            {
+              id: "c-4",
+              author: "Tina",
+              avatar: "../img/lutus.jpg",
+              content:
+                "我之前是在官網直接訂，但要提早很多天搶票，特別是熱門假期。",
+              date: "2024年11月30日",
+            },
+          ],
+        },
+        {
+          id: "static-3",
+          title: "【推薦】：柏林博物館島的參觀順序~",
+          content:
+            "柏林博物館島有很多間，想一次去多間的話，建議先從佩加蒙博物館開始，再去新博物館看埃及文物，然後...",
+          author: "Wenny",
+          avatar: "../img/ib.jpg",
+          date: "2024年11月15日",
+          comments: [
+            {
+              id: "c-5",
+              author: "尼古拉斯",
+              content: "佩加蒙博物館的伊什塔爾城門真的很壯觀，值得一看！",
+              date: "2024年11月16日",
+            },
+          ],
+        },
+      ];
+
+      // 從 localStorage 載入動態文章，並與靜態文章合併
+      let dynamicPosts = JSON.parse(localStorage.getItem("dynamicPosts")) || [];
+      let posts = dynamicPosts.concat(staticPosts);
+      let currentPostId = null;
+
+      function renderPosts() {
+        postList.innerHTML = "";
+        // 對所有文章進行排序，確保最新發布的在最上方
+        posts.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+        posts.forEach((post) => {
+          const isDynamic = !post.id.startsWith("static-");
+          const commentCount = post.comments ? post.comments.length : 0;
+          const postHtml = `
+                    <div class="col-md-6 col-lg-4" data-post-id="${post.id}">
+                        <div class="card post-card h-100">
+                            <div class="post-card-header d-flex justify-content-between align-items-center">
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="${
+                                      post.avatar
+                                    }" alt="User Avatar" class="user-avatar" />
+                                    <div class="post-info">
+                                        <h6>${post.author}</h6>
+                                        <small>${post.date}</small>
+                                    </div>
+                                </div>
+                                ${
+                                  isDynamic
+                                    ? `<button class="btn btn-sm btn-outline-danger delete-post-btn" data-post-id="${post.id}"><i class="bi bi-trash"></i></button>`
+                                    : ""
+                                }
+                            </div>
+                            <div class="post-content flex-grow-1">
+                                <h5 class="card-title">${post.title}</h5>
+                                <p class="card-text">${post.content}</p>
+                            </div>
+                            <div class="post-meta">
+                                <button class="comment-btn" data-post-id="${
+                                  post.id
+                                }" data-bs-toggle="modal" data-bs-target="#commentModal">
+                                    <i class="bi bi-chat-left me-1"></i>${commentCount} 則留言
+                                </button>
+                                <a href="#" class="text-secondary">
+                                    <i class="bi bi-eye me-1"></i>6666 次瀏覽
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                `;
+          postList.insertAdjacentHTML("beforeend", postHtml);
+        });
+        bindEvents();
+      }
+
+      function bindEvents() {
+        document.querySelectorAll(".delete-post-btn").forEach((button) => {
+          button.addEventListener("click", (e) => {
+            const postId = e.currentTarget.dataset.postId;
+            if (confirm("確定要刪除這篇文章嗎？")) {
+              deletePost(postId);
+            }
+          });
+        });
+
+        document.querySelectorAll(".comment-btn").forEach((button) => {
+          button.addEventListener("click", (e) => {
+            currentPostId = e.currentTarget.dataset.postId;
+            renderComments(currentPostId);
+          });
+        });
+      }
+
+      postForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const title = document.getElementById("postTitle").value;
+        const content = document.getElementById("postContent").value;
+        const today = new Date();
+        const date = `${today.getFullYear()}年${
+          today.getMonth() + 1
+        }月${today.getDate()}日`;
+        const newPost = {
+          id: `dynamic-${Date.now()}`,
+          title,
+          content,
+          author: "123",
+          avatar: "../img/mr.van.png",
+          date,
+          comments: [],
+        };
+
+        posts.unshift(newPost);
+        dynamicPosts.unshift(newPost);
+        localStorage.setItem("dynamicPosts", JSON.stringify(dynamicPosts));
+        renderPosts();
+        postForm.reset();
+        postModal.hide();
+      });
+
+      function deletePost(postId) {
+        posts = posts.filter((p) => p.id !== postId);
+        dynamicPosts = dynamicPosts.filter((p) => p.id !== postId);
+        localStorage.setItem("dynamicPosts", JSON.stringify(dynamicPosts));
+        renderPosts();
+      }
+
+      function renderComments(postId) {
+        const post = posts.find((p) => p.id === postId);
+        if (!post) return;
+        commentsContainer.innerHTML = "";
+        post.comments.forEach((comment) => {
+          const isDynamicComment = !comment.id.startsWith("c-");
+          const commentHtml = `
+                    <div class="comment-item" data-comment-id="${comment.id}">
+                        <img src="${
+                          comment.avatar || "../img/default-avatar.png"
+                        }" alt="User Avatar" class="user-avatar" style="width: 40px; height: 40px;" />
+                        <div class="comment-info">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <h6>${comment.author}</h6>
+                                ${
+                                  isDynamicComment
+                                    ? `<button class="btn btn-sm btn-outline-danger delete-comment-btn" data-comment-id="${comment.id}"><i class="bi bi-x-lg"></i></button>`
+                                    : ""
+                                }
+                            </div>
+                            <p>${comment.content}</p>
+                            <small>${comment.date}</small>
+                        </div>
+                    </div>
+                `;
+          commentsContainer.insertAdjacentHTML("beforeend", commentHtml);
+        });
+        document.querySelectorAll(".delete-comment-btn").forEach((button) => {
+          button.addEventListener("click", (e) => {
+            const commentId = e.currentTarget.dataset.commentId;
+            deleteComment(currentPostId, commentId);
+          });
+        });
+      }
+
+      commentForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const post = posts.find((p) => p.id === currentPostId);
+        if (!post) return;
+        const content = commentText.value;
+        const today = new Date();
+        const date = `${today.getFullYear()}年${
+          today.getMonth() + 1
+        }月${today.getDate()}日`;
+        const newComment = {
+          id: `comment-${Date.now()}`,
+          author: "123",
+          avatar: "../img/mr.van.png",
+          content,
+          date,
+        };
+
+        post.comments.push(newComment);
+        dynamicPosts = posts.filter((p) => !p.id.startsWith("static-"));
+        localStorage.setItem("dynamicPosts", JSON.stringify(dynamicPosts));
+        renderComments(currentPostId);
+        renderPosts();
+        commentText.value = "";
+      });
+
+      function deleteComment(postId, commentId) {
+        const post = posts.find((p) => p.id === postId);
+        if (!post) return;
+        post.comments = post.comments.filter((c) => c.id !== commentId);
+        dynamicPosts = posts.filter((p) => !p.id.startsWith("static-"));
+        localStorage.setItem("dynamicPosts", JSON.stringify(dynamicPosts));
+        renderComments(postId);
+        renderPosts();
+      }
+
+      document.addEventListener("DOMContentLoaded", () => {
+        renderPosts();
+      });
+    </script>
+  </body>
+</html>

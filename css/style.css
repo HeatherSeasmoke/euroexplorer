@@ -1,0 +1,347 @@
+/*  hover 下拉 */
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+/* 輪播 */
+.carousel-inner img {
+  max-width: 700px;
+  max-height: 400px;
+  width: auto;
+  height: auto;
+  /* display: block; */
+  margin: 0 auto;
+}
+
+.list-group-item .btn {
+  /* 基礎 */
+  font-size: 14px;
+  padding: 8px 15px;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.list-group-item .btn-primary {
+  /* 收藏按鈕 */
+  background-color: #b0b4b8;
+  border-color: #acaaa56b;
+  color: #fff;
+}
+/*搜索*/
+
+.search-form {
+  padding: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+}
+
+.list-group-item .btn-primary:hover {
+  /* 懸停 */
+  background-color: #d0d9e3;
+  border-color: #a8acb1;
+}
+
+.list-group-item .btn-success {
+  /* 取消收藏 */
+  background-color: #28a745;
+  border-color: #28a745;
+  color: #fff;
+}
+
+.search-input {
+  width: 250px;
+  height: 30px;
+  font-size: 14px;
+}
+/* 闡述框 */
+.elaborate-box {
+  background-color: #d6d7ced5;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  font-family: "微軟正黑體", "Microsoft JhengHei", sans-serif;
+  font-size: 16px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.museum-name {
+  font-size: 1.5rem;
+  color: #333;
+  font-weight: bold;
+}
+
+.address {
+  font-family: "微軟正黑體", "Microsoft JhengHei", sans-serif;
+  font-size: 13px;
+  color: #333;
+  line-height: 1.6;
+}
+
+.info-circles {
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* 間距 */
+  margin-top: 50px;
+}
+.circle-item {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: #0d6efd; /* 圓圈背景 */
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+}
+.circle-item:hover {
+  transform: translateY(-10px); /* 懸停 */
+  background-color: #0b5ed7; /* 懸停 */
+}
+.circle-item i {
+  font-size: 3rem; /* 圖示大小 */
+  margin-bottom: 10px;
+}
+
+.top-navbar {
+  background-color: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 10px 15px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  z-index: 1050;
+  height: 60px; /* 或依需求調整 */
+}
+.navbar-brand {
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-left: 10px;
+  margin-right: auto;
+  color: white;
+}
+.offcanvas-header {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+.carousel-container {
+  max-width: 900px;
+  margin: 40px auto;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+}
+.carousel-item img {
+  border-radius: 10px;
+}
+.main-content {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+.search-form-offcanvas {
+  display: flex;
+  padding: 1rem;
+  gap: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+/* 新增的圓圈區域樣式 */
+.info-circles {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  margin-top: 50px;
+  margin-bottom: 50px;
+}
+.circle-item {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background-color: #0d6efd;
+  color: white;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.circle-item:hover {
+  transform: translateY(-10px);
+  background-color: #0b5ed7;
+}
+.circle-item i {
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.list-group-item .museum-info {
+  /* Flexbox 文字上下對齊 */
+  display: flex;
+  flex-direction: column;
+}
+
+.list-group-item .museum-tips {
+  font-size: 0.8em;
+  color: #888;
+  margin-top: 5px;
+}
+
+.news-section {
+  background-color: #c8a888;
+  padding: 50px 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 3rem;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: #6c757d;
+  border-radius: 2px;
+}
+/* === 最新消息區塊新樣式  === */
+.news-section {
+  background-color: #c8a888;
+  padding: 60px 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #333;
+  margin-bottom: 3rem;
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.section-title::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 4px;
+  background-color: #6c757d;
+  border-radius: 2px;
+}
+
+.news-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px; /*間距 */
+}
+
+.news-item-list {
+  display: flex;
+  align-items: center;
+  background-color: #ffffff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* 陰影 */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.news-item-list:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+.news-icon-wrapper {
+  background-color: #eaf3c4;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 15px;
+  flex-shrink: 0;
+}
+
+.news-icon {
+  font-size: 1.5rem;
+  color: #4a574a;
+}
+
+.news-content-list {
+  flex-grow: 1;
+}
+
+.news-date-list {
+  font-size: 0.85rem;
+  color: #888;
+  display: block;
+  margin-bottom: 3px;
+}
+
+.news-title-list {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0;
+  color: #333;
+}
+
+.news-action {
+  font-size: 1.5rem;
+  color: #c0c0c0;
+  margin-left: 15px;
+  transition: color 0.3s ease;
+  flex-shrink: 0;
+}
+
+.news-item-list:hover .news-action {
+  color: #4a574a;
+}
+
+/* 響應式 */
+@media (max-width: 768px) {
+  .news-item-list {
+    padding: 15px;
+  }
+  .news-icon-wrapper {
+    width: 40px;
+    height: 40px;
+    margin-right: 10px;
+  }
+  .news-icon {
+    font-size: 1.2rem;
+  }
+  .news-title-list {
+    font-size: 1.1rem;
+  }
+}
+.btn-outline-secondary {
+  border-color: #6c757d;
+  color: #6c757d;
+}
+.btn-outline-secondary:hover {
+  background-color: #6c757d;
+  color: #fff;
+}
